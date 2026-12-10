@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estética & Maquiagem — Criar Conta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #fbf7f4 0%, #f2e4db 100%);
+            color: #3b2318;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .card-auth {
+            background: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 50px rgba(59, 35, 24, 0.10);
+            border: 1px solid #ead8cd;
+        }
+        .btn-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #b85334;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .btn-voltar:hover { text-decoration: underline; }
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: #3b2318;
+            margin-bottom: 6px;
+        }
+        .subtitulo {
+            font-size: 14px;
+            color: #785748;
+            margin-bottom: 22px;
+        }
+        .campo { margin-bottom: 15px; }
+        .linha-dupla {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 480px) {
+            .linha-dupla { grid-template-columns: 1fr; gap: 0; }
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4f3124;
+        }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e2cdc1;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            color: #3b2318;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: #c25938; }
+        .btn-olho {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #8c6857;
+            display: flex;
+            align-items: center;
+        }
+        .btn-primario {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            background: #c25938;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-primario:hover { background: #5a3423; }
+        .aviso {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #b85334;
+            text-align: center;
+            min-height: 18px;
+        }
+        .rodape-auth {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #785748;
+        }
+        .rodape-auth a {
+            color: #b85334;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .rodape-auth a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="card-auth">
+        <a href="index.html" id="btn-voltar" class="btn-voltar">
+            <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+            Voltar ao início
+        </a>
+
+        <h1>Criar sua conta</h1>
+        <p class="subtitulo">Cadastre-se para agendar procedimentos e acompanhar seus atendimentos.</p>
+
+        <form id="form-cadastro">
+            <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" placeholder="Ex: Maria Clara Silva" required>
+            </div>
+
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+            </div>
+
+            <div class="linha-dupla">
+                <div class="campo">
+                    <label for="telefone">WhatsApp / Telefone</label>
+                    <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+                </div>
+
+                <div class="campo">
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" placeholder="Sua cidade" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha (mínimo 6 caracteres)</label>
+                <div class="input-wrapper">
+                    <input type="password" id="senha" placeholder="Crie uma senha" minlength="6" required>
+                    <button type="button" id="btn-toggle-senha" class="btn-olho" aria-label="Mostrar senha">
+                        <span class="material-symbols-outlined" id="icone-senha">visibility</span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primario">Criar conta</button>
+            <p id="aviso-cadastro" class="aviso"></p>
+        </form>
+
+        <p class="rodape-auth">
+            Já possui uma conta? <a href="login.html">Entrar</a>
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script>
+        const btnVoltar = document.getElementById('btn-voltar');
+        if (btnVoltar) {
+            btnVoltar.addEventListener('click', function (evento) {
+                const veioDoMesmoSite = document.referrer && document.referrer.startsWith(window.location.origin);
+                if (veioDoMesmoSite && window.history.length > 1) {
+                    evento.preventDefault();
+                    window.history.back();
+                }
+            });
+        }
+
+        const inputSenha = document.getElementById('senha');
+        const btnToggleSenha = document.getElementById('btn-toggle-senha');
+        const iconeSenha = document.getElementById('icone-senha');
+        if (btnToggleSenha) {
+            btnToggleSenha.addEventListener('click', function () {
+                const estaOculta = inputSenha.type === 'password';
+                inputSenha.type = estaOculta ? 'text' : 'password';
+                iconeSenha.textContent = estaOculta ? 'visibility_off' : 'visibility';
+            });
+        }
+
+        const inputTelefone = document.getElementById('telefone');
+        if (inputTelefone) {
+            inputTelefone.addEventListener('input', function (e) {
+                let valor = e.target.value.replace(/\D/g, '').slice(0, 11);
+                if (valor.length > 6) valor = valor.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+                else if (valor.length > 2) valor = valor.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+                else if (valor.length > 0) valor = valor.replace(/^(\d*)/, '($1');
+                e.target.value = valor;
+            });
+        }
+
+        const formCadastro = document.getElementById('form-cadastro');
+        const avisoCadastro = document.getElementById('aviso-cadastro');
+
+        formCadastro.addEventListener('submit', async function (evento) {
+            evento.preventDefault();
+            avisoCadastro.textContent = 'Criando sua conta...';
+
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+            const cidade = document.getElementById('cidade').value.trim();
+            const senha = document.getElementById('senha').value;
+
+            const { data, error } = await supabaseClient.auth.signUp({ email, password: senha });
+
+            if (error) {
+                avisoCadastro.textContent = 'Erro ao cadastrar: ' + error.message;
+                return;
+            }
+
+            if (data.user) {
+                const { error: erroPerfil } = await supabaseClient
+                    .from('perfis')
+                    .insert([{ id: data.user.id, nome, email, telefone, cidade }]);
+
+                if (erroPerfil) {
+                    avisoCadastro.textContent = 'Conta criada, mas erro ao salvar perfil: ' + erroPerfil.message;
+                    return;
+                }
+            }
+
+            avisoCadastro.textContent = 'Conta criada! Redirecionando...';
+            window.location.href = 'servicos.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Estética-Maquiagem</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="pagina-acesso">
+
+    <main class="acesso">
+
+        <!-- ========== PAINEL AZUL DA ESQUERDA ========== -->
+        <aside class="acesso-painel">
+            <a href="index.html" class="acesso-logo">
+                ESTÉTICA-MAQUIAGEM
+            </a>
+
+            <h2>Bem-vindo(a) de volta!</h2>
+            <p>Entre na sua conta para gerenciar agendamentos, serviços e atendimentos.</p>
+
+            <ul class="acesso-vantagens">
+                <li><span class="material-symbols-outlined">spa</span> Agendamentos rápidos e sem filas</li>
+                <li><span class="material-symbols-outlined">calendar_month</span> Histórico completo de serviços</li>
+                <li><span class="material-symbols-outlined">verified_user</span> Seus dados sempre protegidos</li>
+            </ul>
+        </aside>
+
+        <!-- ========== ÁREA DO FORMULÁRIO (DIREITA) ========== -->
+        <section class="acesso-conteudo">
+            <a href="index.html" class="acesso-voltar" id="btn-voltar">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Voltar
+            </a>
+
+            <div class="acesso-card">
+                <h1>Entrar</h1>
+                <p class="acesso-subtitulo">Acesse sua conta na Estética-Maquiagem.</p>
+
+                <form class="acesso-form" id="form-login">
+
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+
+                    <label for="senha">Senha</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <input type="password" id="senha" placeholder="Sua senha" required style="width: 100%; padding-right: 42px;">
+                        <button
+                            type="button"
+                            id="btn-toggle-senha"
+                            aria-label="Mostrar ou esconder senha"
+                            style="position: absolute; right: 10px; background: none; border: none; cursor: pointer; display: flex; align-items: center; color: inherit; opacity: 0.7;"
+                        >
+                            <span class="material-symbols-outlined" id="icone-senha">visibility</span>
+                        </button>
+                    </div>
+
+                    <div class="acesso-opcoes" style="display: flex; justify-content: space-between; align-items: center;">
+                        <label class="checkbox">
+                            <input type="checkbox" id="lembrar">
+                            Lembrar de mim
+                        </label>
+                        <a href="#" id="link-esqueci-senha">Esqueci minha senha</a>
+                    </div>
+
+                    <!-- Caixa oculta para recuperação de senha -->
+                    <div id="box-recuperar-senha" style="display: none; padding: 12px; border-radius: 8px; background: rgba(37, 99, 235, 0.08); margin-bottom: 12px; font-size: 0.9rem;">
+                        <p style="margin-bottom: 8px;">Digite seu e-mail no campo acima e clique abaixo para receber o link de redefinição:</p>
+                        <button type="button" id="btn-enviar-recuperacao" class="btn btn-primario" style="width: 100%;">Enviar link de recuperação</button>
+                        <p id="aviso-recuperacao" style="margin-top: 8px; font-weight: 500;"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario btn-grande" id="btn-entrar">Entrar</button>
+
+                    <p id="aviso-login" style="margin-top: 12px; font-weight: 500; text-align: center; color: #dc2626;"></p>
+                </form>
+
+                <p class="acesso-trocar">
+                    Ainda não tem conta? <a href="cadastro.html">Criar conta</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script>
+        // 1. Voltar para a página anterior
+        const btnVoltar = document.getElementById('btn-voltar');
+        if (btnVoltar) {
+            btnVoltar.addEventListener('click', function (evento) {
+                const veioDoMesmoSite = document.referrer && document.referrer.startsWith(window.location.origin);
+                if (veioDoMesmoSite && window.history.length > 1) {
+                    evento.preventDefault();
+                    window.history.back();
+                }
+            });
+        }
+
+        // 2. Mostrar / Esconder senha
+        const inputSenha = document.getElementById('senha');
+        const btnToggleSenha = document.getElementById('btn-toggle-senha');
+        const iconeSenha = document.getElementById('icone-senha');
+
+        if (btnToggleSenha && inputSenha && iconeSenha) {
+            btnToggleSenha.addEventListener('click', function () {
+                const estaOculta = inputSenha.type === 'password';
+                inputSenha.type = estaOculta ? 'text' : 'password';
+                iconeSenha.textContent = estaOculta ? 'visibility_off' : 'visibility';
+            });
+        }
+
+        // 3. Login com Supabase
+        const formLogin = document.getElementById('form-login');
+        const inputEmail = document.getElementById('email');
+        const avisoLogin = document.getElementById('aviso-login');
+        const btnEntrar = document.getElementById('btn-entrar');
+
+        formLogin.addEventListener('submit', async function (evento) {
+            evento.preventDefault();
+            avisoLogin.textContent = '';
+
+            if (typeof supabaseClient === 'undefined') {
+                avisoLogin.textContent = 'Erro: arquivo supabase.js não encontrado na pasta.';
+                return;
+            }
+
+            btnEntrar.disabled = true;
+            btnEntrar.textContent = 'Entrando...';
+
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email: inputEmail.value.trim(),
+                password: inputSenha.value
+            });
+
+            if (error) {
+                btnEntrar.disabled = false;
+                btnEntrar.textContent = 'Entrar';
+                avisoLogin.textContent = 'Erro ao entrar: ' + error.message;
+                return;
+            }
+
+            // Redireciona para a página do painel (certifique-se de que o arquivo se chama servicos.html)
+            window.location.href = 'servicos.html';
+        });
+
+        // 4. Esqueci minha senha
+        const linkEsqueciSenha = document.getElementById('link-esqueci-senha');
+        const boxRecuperar = document.getElementById('box-recuperar-senha');
+        const btnEnviarRecuperacao = document.getElementById('btn-enviar-recuperacao');
+        const avisoRecuperacao = document.getElementById('aviso-recuperacao');
+
+        linkEsqueciSenha.addEventListener('click', function (evento) {
+            evento.preventDefault();
+            boxRecuperar.style.display = boxRecuperar.style.display === 'none' ? 'block' : 'none';
+            avisoRecuperacao.textContent = '';
+        });
+
+        btnEnviarRecuperacao.addEventListener('click', async function () {
+            const emailDigitado = inputEmail.value.trim();
+            if (!emailDigitado || !inputEmail.checkValidity()) {
+                avisoRecuperacao.textContent = 'Digite um e-mail válido no campo acima primeiro.';
+                inputEmail.focus();
+                return;
+            }
+
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(emailDigitado);
+            avisoRecuperacao.textContent = error
+                ? 'Erro: ' + error.message
+                : 'Link de redefinição enviado para ' + emailDigitado + '.';
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estética-Maquiagem</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Importando a fonte do projeto -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- NOVO: biblioteca de ícones do Google (Material Symbols).
+         Para usar um ícone, basta escrever o NOME dele dentro de um <span>:
+         <span class="material-symbols-outlined">home</span>
+         Lista de ícones: fonts.google.com/icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+    <!-- ===================== HEADER ===================== -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#inicio" class="logo">
+                <img src="./assets/db898681-2618-4a76-ac8f-2656ee9a86d9.webp" alt="Logo Estética-Maquiagem">
+
+                <h2 style="color: #000000;">Estética <span style="color: #d83200;">Maquiagem</span></h2>
+            </a>
+
+            <!-- Cada link aponta para o "id" de uma seção da página.
+                 Ex.: href="#sobre" leva até <section id="sobre"> -->
+            <!-- Os botões Entrar e Cadastrar levam para outras páginas (login.html e cadastro.html) -->
+            <ul class="nav" id="nav">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#funcionalidades">Recursos</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#contato">Contato</a></li>
+
+                <li class="nav-actions">
+                    <a href="login.html" class="btn btn-entrar">Entrar</a>
+                    <a href="cadastro.html" class="btn btn-cadastrar">Cadastrar</a>
+                </li>
+            </ul>
+
+            <div class="actions">
+                <a href="login.html" class="btn btn-entrar">Entrar</a>
+                <a href="cadastro.html" class="btn btn-cadastrar">Cadastrar</a>
+            </div>
+
+            <button class="hamburguer" id="btn-menu">☰</button>
+        </div>
+    </header>
+
+    <!-- ===================== HERO ===================== -->
+    <!-- "Hero" é o nome da primeira seção do site, a grande "vitrine".
+         <main> marca o conteúdo principal da página (as próximas seções também vão aqui dentro) -->
+    <main>
+        <section class="hero" id="inicio">
+            <!-- Mesmo "envelope" do header: limita a largura e organiza as duas colunas -->
+            <div class="hero-inner">
+
+                <!-- ========== COLUNA DA ESQUERDA: textos e botões ========== -->
+                <div class="hero-texto">
+                    <span class="hero-etiqueta">Plataforma digital de atendimento de maquiagem e estética</span>
+
+                    <!-- O texto está escrito normal. Quem deixa em MAIÚSCULAS é o CSS (text-transform).
+                         O <span> permite pintar só a palavra "praticidade" de azul -->
+                    <h1 class="hero-titulo">
+                        Realce sua beleza com <span>praticidade</span>
+                    </h1>
+
+                    <p class="hero-descricao">
+                        Atendimento, agendamento de horários e gestão completa do seu
+                        salão de beleza em qualquer dia e em um só lugar.
+                    </p>
+
+                    <div class="hero-botoes">
+                        <a href="cadastro.html" class="btn btn-primario btn-grande">Começar</a>
+                        <a href="#funcionalidades" class="btn btn-contorno btn-grande">
+                            <span class="material-symbols-outlined">play_arrow</span>
+                            Ver atendimentos
+                        </a>
+                    </div>
+
+                    <!-- Faixa com as 3 vantagens -->
+                    <ul class="hero-vantagens">
+                        <li>
+                            <span class="material-symbols-outlined">verified_user</span>
+                            <p><strong>Seguro</strong> Seus dados protegidos</p>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined">cloud</span>
+                            <p>Acesso em qualquer lugar</p>
+                        </li>
+                        <li>
+                            <span class="material-symbols-outlined">schedule</span>
+                            <p>Economize tempo</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ========== COLUNA DA DIREITA: imagem ========== -->
+                <!-- O "alt" descreve a imagem para quem usa leitor de tela
+                     (e aparece no lugar dela se o arquivo não for encontrado) -->
+                <img
+                    src="./assets/salão de maquiagem.jpeg"
+                    alt="Tela de atendimento e agendamento de estética e maquiagem"
+                    class="hero-imagem"
+                >
+
+            </div>
+        </section>
+
+        <!-- ===================== SOBRE ===================== -->
+        <section class="secao" id="sobre">
+            <div class="container">
+                <h2 class="secao-titulo">Sobre a Estética-Maquiagem</h2>
+
+                <!-- Grid com duas colunas: texto à esquerda, destaques à direita -->
+                <div class="sobre-conteudo">
+
+                    <!-- ========== COLUNA DA ESQUERDA: o texto ========== -->
+                    <div class="sobre-texto">
+                        <p>
+                            A <strong>Estética-Maquiagem</strong> é uma plataforma web e mobile pensada para
+                            facilitar o agendamento e a rotina do salão de beleza. Ela reúne em um só lugar a
+                            marcação de horários, o catálogo de serviços e o acompanhamento dos clientes.
+                        </p>
+                        <p>
+                            Sabemos que organizar atendimentos entre maquiagens, cuidados faciais e cabelos
+                            exige agilidade. Por isso, nossa plataforma foi pensada para ser
+                            <strong>simples, rápida e intuitiva</strong>.
+                        </p>
+                    </div>
+
+                    <!-- ========== COLUNA DA DIREITA: destaques ========== -->
+                    <ul class="sobre-destaques">
+                        <li>
+                            <div class="beneficio-circulo"><span class="material-symbols-outlined">flag</span></div>
+                            <div>
+                                <h3>Objetivo</h3>
+                                <p>Centralizar agendamentos e atendimentos estéticos em uma interface fácil de usar.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="beneficio-circulo"><span class="material-symbols-outlined">person</span></div>
+                            <div>
+                                <h3>Para quem</h3>
+                                <p>Clientes que buscam praticidade e profissionais de maquiagem, estética e beleza.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FUNCIONALIDADES ===================== -->
+        <section class="secao" id="funcionalidades">
+            <div class="container">
+                <h2 class="secao-titulo">Serviços e Recursos</h2>
+
+                <div class="cards">
+
+                    <article class="card">
+                        <span class="material-symbols-outlined card-icone">brush</span>
+                        <h3>Maquiagem Profissional</h3>
+                        <p>Agende produções sociais, para festas, noivas e eventos com horários flexíveis.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="material-symbols-outlined card-icone">calendar_month</span>
+                        <h3>Agendamento Online</h3>
+                        <p>Visualize dias e horários disponíveis em tempo real e marque seu atendimento sem filas.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="material-symbols-outlined card-icone">spa</span>
+                        <h3>Estética Facial e Corporal</h3>
+                        <p>Limpeza de pele, design de sobrancelhas, drenagem e protocolos personalizados.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="material-symbols-outlined card-icone">photo_library</span>
+                        <h3>Portfólio de Looks</h3>
+                        <p>Explore inspirações de maquiagens, penteados e resultados reais feitos no salão.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="material-symbols-outlined card-icone">notifications_active</span>
+                        <h3>Lembretes Automáticos</h3>
+                        <p>Receba confirmações e avisos antes do seu horário para nunca perder um atendimento.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== COMO FUNCIONA ===================== -->
+        <section class="secao" id="como-funciona">
+            <div class="container">
+                <h2 class="secao-titulo">Como funciona</h2>
+
+                <div class="passos">
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">1</span>
+                            <span class="material-symbols-outlined">spa</span>
+                        </div>
+                        <h3>Escolha o Serviço</h3>
+                        <p>Selecione entre maquiagem, estética facial, sobrancelhas ou combos.</p>
+                    </div>
+
+                    <span class="seta" aria-hidden="true">→</span>
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">2</span>
+                            <span class="material-symbols-outlined">person_search</span>
+                        </div>
+                        <h3>Selecione a Profissional</h3>
+                        <p>Escolha a especialista de sua preferência disponível no salão.</p>
+                    </div>
+
+                    <span class="seta" aria-hidden="true">→</span>
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">3</span>
+                            <span class="material-symbols-outlined">event_available</span>
+                        </div>
+                        <h3>Defina Data e Hora</h3>
+                        <p>Consulte a agenda aberta e reserve o melhor horário para você.</p>
+                    </div>
+
+                    <span class="seta" aria-hidden="true">→</span>
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">4</span>
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <h3>Confirme o Pedido</h3>
+                        <p>Revise os detalhes do atendimento e finalize sua reserva em segundos.</p>
+                    </div>
+
+                    <span class="seta" aria-hidden="true">→</span>
+
+                    <div class="passo">
+                        <div class="passo-circulo">
+                            <span class="passo-numero">5</span>
+                            <span class="material-symbols-outlined">favorite</span>
+                        </div>
+                        <h3>Aproveite o Atendimento</h3>
+                        <p>Compareça no horário marcado e viva uma experiência completa de cuidado.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== BENEFÍCIOS ===================== -->
+        <section class="secao" id="beneficios">
+            <div class="container">
+                <h2 class="secao-titulo">Benefícios para você</h2>
+
+                <ul class="beneficios">
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">bolt</span></div>
+                        <h3>Agendamento Rápido</h3>
+                        <p>Marque seu horário em poucos cliques, a qualquer hora do dia ou da noite.</p>
+                    </li>
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">dark_mode</span></div>
+                        <h3>Conforto Visual</h3>
+                        <p>Navegação moderna e agradável tanto no celular quanto no computador.</p>
+                    </li>
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">auto_awesome</span></div>
+                        <h3>Atendimento Personalizado</h3>
+                        <p>Histórico de preferências e procedimentos para cuidar melhor de você.</p>
+                    </li>
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">cloud</span></div>
+                        <h3>Tudo em um Só Lugar</h3>
+                        <p>Agendamentos, serviços, valores e histórico reunidos em uma única plataforma.</p>
+                    </li>
+                    <li>
+                        <div class="beneficio-circulo"><span class="material-symbols-outlined">verified_user</span></div>
+                        <h3>Segurança</h3>
+                        <p>Seus dados pessoais e reservas protegidos com total privacidade.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===================== CONTATO ===================== -->
+        <section class="secao" id="contato">
+            <div class="container">
+                <h2 class="secao-titulo">Contato</h2>
+
+                <div class="contato-conteudo">
+
+                    <!-- ========== COLUNA DA ESQUERDA: informações ========== -->
+                    <div class="contato-info">
+                        <h3>Fale com a gente</h3>
+                        <p>Tem alguma dúvida sobre procedimentos, pacotes para eventos ou horários? Envie uma mensagem!</p>
+
+                        <ul class="contato-lista">
+                            <li>
+                                <span class="material-symbols-outlined">mail</span>
+                                contato@eduplan.com.br
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined">call</span>
+                                (11) 99999-9999
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined">schedule</span>
+                                Terça a sábado, das 9h às 19h
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ========== COLUNA DA DIREITA: o formulário ========== -->
+                    <form class="contato-form" id="form-contato">
+
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" placeholder="Seu nome" required>
+
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" rows="5" placeholder="Escreva sua mensagem ou dúvida sobre atendimentos" required></textarea>
+
+                        <button type="submit" class="btn btn-primario btn-grande">Enviar mensagem</button>
+
+                        <p class="form-aviso" id="form-aviso"></p>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== FOOTER / RODAPÉ ===================== -->
+    <footer class="footer">
+        <div class="container footer-colunas">
+
+            <!-- Coluna 1: logo e descrição -->
+            <div class="footer-sobre">
+                <a href="#inicio" class="footer-logo">
+                    <img src="./assets/db898681-2618-4a76-ac8f-2656ee9a86d9.webp" alt="Logo Estética-Maquiagem">
+                    <span>ESTÉTICA-MAQUIAGEM</span>
+                </a>
+                <p>Plataforma digital para agendamento de maquiagem, estética e cuidados no salão de beleza.</p>
+            </div>
+
+            <!-- Coluna 2: links para as seções desta página -->
+            <div>
+                <h3>Navegação</h3>
+                <ul class="footer-links">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#funcionalidades">Recursos</a></li>
+                    <li><a href="#como-funciona">Como Funciona</a></li>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+
+            <!-- Coluna 3: suporte -->
+            <div>
+                <h3>Atendimento</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Perguntas Frequentes</a></li>
+                    <li><a href="#contato">Fale Conosco</a></li>
+                    <li><a href="#">Política de Agendamento</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+
+            <!-- Coluna 4: contato -->
+            <address class="footer-contato">
+                <h3>Contato</h3>
+
+                <a href="mailto:contato@eduplan.com.br">
+                    <span class="material-symbols-outlined">mail</span>
+                    contato@eduplan.com.br
+                </a>
+                <a href="tel:+5511999999999">
+                    <span class="material-symbols-outlined">call</span>
+                    (11) 99999-9999
+                </a>
+
+                <div class="footer-redes">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </address>
+        </div>
+
+        <div class="footer-copyright">
+            <p>© <span id="ano"></span> Estética-Maquiagem. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
