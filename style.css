@@ -1575,3 +1575,314 @@ body.pagina-painel {
         display: flex;
     }
 }
+
+/* =========================================================
+   ESTILOS DO PAINEL (SERVIÇOS E AGENDAMENTOS)
+   ========================================================= */
+
+body.pagina-painel {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.painel {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---------- MENU LATERAL (SIDEBAR) ---------- */
+.sidebar {
+    width: 260px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding: 0 8px;
+}
+
+.sidebar-logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-fechar {
+    display: none;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-nav a:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+.sidebar-nav a.ativo {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ---------- PERFIL E SAIR NA SIDEBAR ---------- */
+.sidebar-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px;
+    border-top: 1px solid #1e293b;
+    margin-top: 16px;
+}
+
+.usuario-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.usuario-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.usuario-info strong {
+    font-size: 0.9rem;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.usuario-info span {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-sair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-top: 8px;
+    border-radius: 10px;
+    color: #f87171;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.sidebar-sair:hover {
+    background-color: rgba(248, 113, 113, 0.12);
+}
+
+/* ---------- CORPO E BARRA SUPERIOR ---------- */
+.painel-corpo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.painel-topbar {
+    height: 64px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: #0f172a;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.painel-conteudo {
+    padding: 32px 28px;
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.painel-cabecalho {
+    margin-bottom: 24px;
+}
+
+.painel-cabecalho h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.75rem;
+    color: #0f172a;
+}
+
+.painel-cabecalho p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* ---------- CARDS E GRID DE SERVIÇOS / AGENDAMENTOS ---------- */
+.disciplinas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.disciplina-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.disciplina-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.disciplina-card-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #2563eb;
+}
+
+.disciplina-codigo {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: #eff6ff;
+    color: #2563eb;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.disciplina-card h2 {
+    margin: 0 0 8px 0;
+    font-size: 1.15rem;
+    color: #0f172a;
+}
+
+.disciplina-card p {
+    margin: 0 0 18px 0;
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.disciplina-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.disciplina-status {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #16a34a;
+    background-color: #dcfce7;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.disciplina-rodape a {
+    text-decoration: none;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.disciplina-rodape a:hover {
+    background-color: #1d4ed8;
+}
+
+/* ---------- RESPONSIVO (CELULAR) ---------- */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1000;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.aberta {
+        transform: translateX(0);
+    }
+
+    .sidebar-fechar,
+    .topbar-menu {
+        display: block;
+    }
+
+    .painel-conteudo {
+        padding: 20px 16px;
+    }
+}

@@ -4,163 +4,406 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Serviços | Estética-Maquiagem</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* ---------- CABEÇALHO SUPERIOR ---------- */
+        .topbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #b91c1c;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .nav-links a.ativo {
+            background-color: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #b91c1c;
+            color: #ffffff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .btn-sair {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-sair:hover {
+            background-color: #fecaca;
+        }
+
+        /* ---------- CONTEÚDO PRINCIPAL ---------- */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 36px 24px;
+        }
+
+        .hero-painel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .hero-painel h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.85rem;
+            color: #0f172a;
+        }
+
+        .hero-painel p {
+            margin: 0;
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .btn-principal {
+            background-color: #b91c1c;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-principal:hover {
+            background-color: #991b1b;
+        }
+
+        /* ---------- CARD DE PERFIL ---------- */
+        .perfil-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #b91c1c;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .perfil-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background-color: #fef2f2;
+            color: #b91c1c;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .perfil-box h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.2rem;
+        }
+
+        .perfil-box p {
+            margin: 0;
+            color: #475569;
+            font-size: 0.92rem;
+        }
+
+        /* ---------- GRID DE SERVIÇOS ---------- */
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .card-servico {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card-servico:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .card-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            color: #b91c1c;
+        }
+
+        .categoria {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background-color: #fef2f2;
+            color: #b91c1c;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .card-servico h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            color: #0f172a;
+        }
+
+        .card-servico p {
+            margin: 0 0 20px 0;
+            font-size: 0.92rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .card-rodape {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .duracao {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #15803d;
+            background-color: #dcfce7;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .btn-agendar {
+            background-color: #0f172a;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-agendar:hover {
+            background-color: #b91c1c;
+        }
+    </style>
 </head>
-<body class="pagina-painel">
+<body>
 
-    <div class="painel">
+    <!-- Barra Superior -->
+    <header class="topbar">
+        <a href="index.html" class="brand">ESTÉTICA MAQUIAGEM</a>
 
-        <!-- ========== MENU LATERAL (SIDEBAR) ========== -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-topo">
-                <a href="index.html" class="sidebar-logo">
-                    ESTÉTICA-MAQUIAGEM
-                </a>
-                <button class="sidebar-fechar" id="btn-fechar-menu" aria-label="Fechar menu">
-                    <span class="material-symbols-outlined">close</span>
-                </button>
-            </div>
+        <nav class="nav-links">
+            <a href="servicos.html" class="ativo">
+                <span class="material-symbols-outlined">spa</span>
+                Serviços
+            </a>
+            <a href="agendamento.html">
+                <span class="material-symbols-outlined">calendar_month</span>
+                Agendamentos
+            </a>
+            <a href="index.html">
+                <span class="material-symbols-outlined">home</span>
+                Início
+            </a>
+        </nav>
 
-            <nav class="sidebar-nav">
-                <a href="servicos.html" class="ativo">
-                    <span class="material-symbols-outlined">spa</span>
-                    Serviços
-                </a>
-                <a href="index.html#sobre">
-                    <span class="material-symbols-outlined">calendar_month</span>
-                    Agendamentos
-                </a>
-                <a href="index.html">
-                    <span class="material-symbols-outlined">home</span>
-                    Página Inicial
-                </a>
-            </nav>
-
-            <!-- Perfil do usuário logado -->
-            <div class="sidebar-usuario">
-                <div class="usuario-avatar" id="avatar-sidebar">U</div>
-                <div class="usuario-info">
-                    <strong id="nome-sidebar">Carregando...</strong>
-                    <span id="email-sidebar">...</span>
-                </div>
-            </div>
-
-            <button type="button" class="sidebar-sair" id="btn-sair" style="width: 100%; background: none; border: none; cursor: pointer; text-align: left;">
-                <span class="material-symbols-outlined">logout</span>
+        <div class="user-area">
+            <div class="avatar" id="avatar-topo">U</div>
+            <button type="button" class="btn-sair" id="btn-sair">
+                <span class="material-symbols-outlined" style="font-size: 18px;">logout</span>
                 Sair
             </button>
-        </aside>
-
-        <!-- ========== CONTEÚDO PRINCIPAL ========== -->
-        <div class="painel-corpo">
-
-            <!-- Barra superior -->
-            <header class="painel-topbar">
-                <button class="topbar-menu" id="btn-menu-lateral" aria-label="Abrir menu">
-                    <span class="material-symbols-outlined">menu</span>
-                </button>
-
-                <div class="topbar-busca">
-                    <span class="material-symbols-outlined">search</span>
-                    <input type="text" id="campo-busca" placeholder="Buscar serviço ou procedimento...">
-                </div>
-
-                <div class="topbar-perfil">
-                    <div class="usuario-avatar" id="avatar-topo">U</div>
-                </div>
-            </header>
-
-            <!-- Conteúdo -->
-            <main class="painel-conteudo">
-
-                <div class="painel-cabecalho">
-                    <div>
-                        <h1>Serviços Disponíveis</h1>
-                        <p>Escolha um procedimento de estética ou maquiagem para agendar.</p>
-                    </div>
-                </div>
-
-                <!-- Cartão com os dados do usuário vindos do Supabase -->
-                <div class="disciplina-card" style="margin-bottom: 24px; border-left: 4px solid #2563eb;">
-                    <div class="disciplina-card-topo">
-                        <span class="disciplina-codigo">Dados da Conta</span>
-                        <span class="material-symbols-outlined">verified_user</span>
-                    </div>
-                    <h2 id="perfil-nome">Olá!</h2>
-                    <p id="perfil-contato" style="margin-bottom: 4px;">Carregando dados...</p>
-                    <p id="perfil-cidade" style="font-size: 0.9rem; opacity: 0.85;"></p>
-                </div>
-
-                <p class="painel-contagem" id="contagem-servicos">Mostrando 4 de 4 serviços</p>
-
-                <!-- Grade de Serviços -->
-                <div class="disciplinas-grid" id="lista-servicos">
-
-                    <div class="disciplina-card">
-                        <div class="disciplina-card-topo">
-                            <span class="disciplina-codigo">MAQ-01</span>
-                            <span class="material-symbols-outlined">face_retouching_natural</span>
-                        </div>
-                        <h2>Maquiagem Social</h2>
-                        <p>Produção completa para festas, formaturas e eventos especiais.</p>
-                        <div class="disciplina-rodape">
-                            <span>Duração: 1h30</span>
-                            <span class="disciplina-status">Disponível</span>
-                        </div>
-                    </div>
-
-                    <div class="disciplina-card">
-                        <div class="disciplina-card-topo">
-                            <span class="disciplina-codigo">MAQ-02</span>
-                            <span class="material-symbols-outlined">auto_awesome</span>
-                        </div>
-                        <h2>Maquiagem Noiva</h2>
-                        <p>Atendimento personalizado com teste prévio e alta durabilidade.</p>
-                        <div class="disciplina-rodape">
-                            <span>Duração: 2h30</span>
-                            <span class="disciplina-status">Disponível</span>
-                        </div>
-                    </div>
-
-                    <div class="disciplina-card">
-                        <div class="disciplina-card-topo">
-                            <span class="disciplina-codigo">EST-01</span>
-                            <span class="material-symbols-outlined">spa</span>
-                        </div>
-                        <h2>Limpeza de Pele Profunda</h2>
-                        <p>Higienização, extração e hidratação revitalizante facial.</p>
-                        <div class="disciplina-rodape">
-                            <span>Duração: 1h15</span>
-                            <span class="disciplina-status">Disponível</span>
-                        </div>
-                    </div>
-
-                    <div class="disciplina-card">
-                        <div class="disciplina-card-topo">
-                            <span class="disciplina-codigo">EST-02</span>
-                            <span class="material-symbols-outlined">visibility</span>
-                        </div>
-                        <h2>Design de Sobrancelhas</h2>
-                        <p>Alinhamento, modelagem com visagismo e aplicação de henna.</p>
-                        <div class="disciplina-rodape">
-                            <span>Duração: 45min</span>
-                            <span class="disciplina-status">Disponível</span>
-                        </div>
-                    </div>
-
-                </div>
-            </main>
         </div>
-    </div>
+    </header>
 
-    <!-- ===================== SCRIPTS ===================== -->
+    <!-- Conteúdo -->
+    <main class="container">
+
+        <div class="hero-painel">
+            <div>
+                <h1 id="boas-vindas">Olá!</h1>
+                <p>Escolha um procedimento abaixo para reservar seu horário.</p>
+            </div>
+            <a href="agendamento.html" class="btn-principal">
+                <span class="material-symbols-outlined">event_available</span>
+                Novo Agendamento
+            </a>
+        </div>
+
+        <!-- Dados do Perfil -->
+        <section class="perfil-box">
+            <span class="perfil-tag">Perfil Conectado</span>
+            <h2 id="perfil-nome">Carregando perfil...</h2>
+            <p id="perfil-detalhes">Sincronizando dados com o Supabase...</p>
+        </section>
+
+        <!-- Cards de Serviços -->
+        <section class="grid-servicos">
+
+            <article class="card-servico">
+                <div>
+                    <div class="card-topo">
+                        <span class="categoria">Maquiagem</span>
+                        <span class="material-symbols-outlined">brush</span>
+                    </div>
+                    <h3>Maquiagem Social</h3>
+                    <p>Produção completa para festas, formaturas e eventos com produtos de alta fixação.</p>
+                </div>
+                <div class="card-rodape">
+                    <span class="duracao">1h30</span>
+                    <a href="agendamento.html" class="btn-agendar">Agendar</a>
+                </div>
+            </article>
+
+            <article class="card-servico">
+                <div>
+                    <div class="card-topo">
+                        <span class="categoria">Especial</span>
+                        <span class="material-symbols-outlined">diamond</span>
+                    </div>
+                    <h3>Maquiagem Noiva</h3>
+                    <p>Atendimento exclusivo com teste prévio, pele blindada à prova d'água e cílios postiços.</p>
+                </div>
+                <div class="card-rodape">
+                    <span class="duracao">2h30</span>
+                    <a href="agendamento.html" class="btn-agendar">Agendar</a>
+                </div>
+            </article>
+
+            <article class="card-servico">
+                <div>
+                    <div class="card-topo">
+                        <span class="categoria">Estética Facial</span>
+                        <span class="material-symbols-outlined">face_retouching_natural</span>
+                    </div>
+                    <h3>Limpeza de Pele Profunda</h3>
+                    <p>Higienização, esfoliação, extração e máscara calmante para renovar a pele.</p>
+                </div>
+                <div class="card-rodape">
+                    <span class="duracao">1h15</span>
+                    <a href="agendamento.html" class="btn-agendar">Agendar</a>
+                </div>
+            </article>
+
+            <article class="card-servico">
+                <div>
+                    <div class="card-topo">
+                        <span class="categoria">Sobrancelhas</span>
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                    </div>
+                    <h3>Design de Sobrancelhas</h3>
+                    <p>Alinhamento personalizado conforme a simetria do rosto com opção de henna.</p>
+                </div>
+                <div class="card-rodape">
+                    <span class="duracao">45min</span>
+                    <a href="agendamento.html" class="btn-agendar">Agendar</a>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
     <script>
-        async function carregarUsuario() {
+        async function carregarPainel() {
             const { data: { user } } = await supabaseClient.auth.getUser();
+
             if (!user) {
                 window.location.href = 'login.html';
                 return;
@@ -173,46 +416,26 @@
                 .single();
 
             const nome = (perfil && perfil.nome) ? perfil.nome : user.email.split('@')[0];
-            const email = user.email;
-            const telefone = (perfil && perfil.telefone) ? perfil.telefone : 'Não informado';
-            const cidade = (perfil && perfil.cidade) ? perfil.cidade : 'Não informada';
-            const inicial = nome.charAt(0).toUpperCase();
+            document.getElementById('boas-vindas').textContent = 'Olá, ' + nome + '!';
+            document.getElementById('avatar-topo').textContent = nome.charAt(0).toUpperCase();
+            document.getElementById('perfil-nome').textContent = nome;
 
-            document.getElementById('nome-sidebar').textContent = nome;
-            document.getElementById('email-sidebar').textContent = email;
-            document.getElementById('avatar-sidebar').textContent = inicial;
-            document.getElementById('avatar-topo').textContent = inicial;
-
-            document.getElementById('perfil-nome').textContent = 'Olá, ' + nome + '!';
-            document.getElementById('perfil-contato').textContent = 'E-mail: ' + email + ' • Telefone: ' + telefone;
-            document.getElementById('perfil-cidade').textContent = 'Cidade: ' + cidade;
+            if (perfil) {
+                document.getElementById('perfil-detalhes').textContent =
+                    'E-mail: ' + (perfil.email || user.email) +
+                    ' • Telefone: ' + (perfil.telefone || 'Não informado') +
+                    ' • Cidade: ' + (perfil.cidade || 'Não informada');
+            } else {
+                document.getElementById('perfil-detalhes').textContent = 'E-mail: ' + user.email;
+            }
         }
-
-        carregarUsuario();
 
         document.getElementById('btn-sair').addEventListener('click', async function () {
             await supabaseClient.auth.signOut();
             window.location.href = 'login.html';
         });
 
-        const sidebar = document.getElementById('sidebar');
-        document.getElementById('btn-menu-lateral').addEventListener('click', () => sidebar.classList.add('aberta'));
-        document.getElementById('btn-fechar-menu').addEventListener('click', () => sidebar.classList.remove('aberta'));
-
-        const campoBusca = document.getElementById('campo-busca');
-        const cardsServicos = document.querySelectorAll('#lista-servicos .disciplina-card');
-        const contagemTexto = document.getElementById('contagem-servicos');
-
-        campoBusca.addEventListener('input', function () {
-            const termo = campoBusca.value.toLowerCase();
-            let visiveis = 0;
-            cardsServicos.forEach(function (card) {
-                const combina = card.textContent.toLowerCase().includes(termo);
-                card.style.display = combina ? '' : 'none';
-                if (combina) visiveis++;
-            });
-            contagemTexto.textContent = 'Mostrando ' + visiveis + ' de ' + cardsServicos.length + ' serviços';
-        });
+        carregarPainel();
     </script>
 
 </body>

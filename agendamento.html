@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamentos | Estética-Maquiagem</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <style>
+        .form-agendamento {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .campo-grupo.largura-total {
+            grid-column: 1 / -1;
+        }
+        .campo-grupo label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .campo-grupo select,
+        .campo-grupo input,
+        .campo-grupo textarea {
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .campo-grupo select:focus,
+        .campo-grupo input:focus,
+        .campo-grupo textarea:focus {
+            border-color: #2563eb;
+            background-color: #ffffff;
+        }
+        .btn-agendar {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .btn-agendar:hover {
+            background: #1d4ed8;
+        }
+        .btn-cancelar {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-cancelar:hover {
+            background: #fecaca;
+        }
+        .aviso-sucesso {
+            display: none;
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-top: 16px;
+            font-weight: 500;
+            font-size: 0.92rem;
+        }
+    </style>
+</head>
+<body class="pagina-painel">
+
+    <div class="painel">
+
+        <!-- ========== MENU LATERAL (SIDEBAR) ========== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-topo">
+                <a href="index.html" class="sidebar-logo">
+                    ESTÉTICA-MAQUIAGEM
+                </a>
+                <button class="sidebar-fechar" id="btn-fechar-menu" aria-label="Fechar menu">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="servicos.html">
+                    <span class="material-symbols-outlined">spa</span>
+                    Serviços
+                </a>
+                <a href="agendamento.html" class="ativo">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    Agendamentos
+                </a>
+                <a href="index.html">
+                    <span class="material-symbols-outlined">home</span>
+                    Página Inicial
+                </a>
+            </nav>
+
+            <!-- Perfil do usuário logado -->
+            <div class="sidebar-usuario">
+                <div class="usuario-avatar" id="avatar-sidebar">U</div>
+                <div class="usuario-info">
+                    <strong id="nome-sidebar">Carregando...</strong>
+                    <span id="email-sidebar">...</span>
+                </div>
+            </div>
+
+            <button type="button" class="sidebar-sair" id="btn-sair" style="width: 100%; background: none; border: none; cursor: pointer; text-align: left;">
+                <span class="material-symbols-outlined">logout</span>
+                Sair
+            </button>
+        </aside>
+
+        <!-- ========== CONTEÚDO PRINCIPAL ========== -->
+        <div class="painel-corpo">
+
+            <!-- Barra superior -->
+            <header class="painel-topbar">
+                <button class="topbar-menu" id="btn-menu-lateral" aria-label="Abrir menu">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <div style="font-weight: 600; color: #475569;">
+                    Central de Agendamentos
+                </div>
+
+                <div class="topbar-perfil">
+                    <div class="usuario-avatar" id="avatar-topo">U</div>
+                </div>
+            </header>
+
+            <!-- Conteúdo -->
+            <main class="painel-conteudo">
+
+                <div class="painel-cabecalho">
+                    <div>
+                        <h1>Novo Agendamento</h1>
+                        <p>Selecione o procedimento, a profissional, a data e o melhor horário para seu atendimento.</p>
+                    </div>
+                </div>
+
+                <!-- Formulário de Agendamento -->
+                <div class="disciplina-card" style="margin-bottom: 28px; border-left: 4px solid #2563eb;">
+                    <div class="disciplina-card-topo">
+                        <span class="disciplina-codigo">Reservar Horário</span>
+                        <span class="material-symbols-outlined">event_available</span>
+                    </div>
+
+                    <form id="form-agendamento" class="form-agendamento">
+                        <div class="campo-grupo">
+                            <label for="tipo-servico">Tipo de Atendimento</label>
+                            <select id="tipo-servico" required>
+                                <option value="">Selecione um serviço...</option>
+                                <option value="Maquiagem Social (1h30)">Maquiagem Social — 1h30</option>
+                                <option value="Maquiagem Noiva (2h30)">Maquiagem Noiva — 2h30</option>
+                                <option value="Limpeza de Pele Profunda (1h15)">Limpeza de Pele Profunda — 1h15</option>
+                                <option value="Design de Sobrancelhas (45min)">Design de Sobrancelhas — 45min</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="profissional">Profissional</label>
+                            <select id="profissional" required>
+                                <option value="">Escolha a especialista...</option>
+                                <option value="Camila Souza (Maquiadora)">Camila Souza — Maquiadora</option>
+                                <option value="Juliana Lima (Esteticista)">Juliana Lima — Esteticista</option>
+                                <option value="Mariana Costa (Designer)">Mariana Costa — Designer</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="data-agendamento">Data do Atendimento</label>
+                            <input type="date" id="data-agendamento" required>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="horario-agendamento">Horário</label>
+                            <select id="horario-agendamento" required>
+                                <option value="">Selecione o horário...</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:30">10:30</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:30">15:30</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-grupo largura-total">
+                            <label for="observacoes">Observações (opcional)</label>
+                            <textarea id="observacoes" rows="2" placeholder="Ex.: Alergia a algum produto, estilo de maquiagem desejado..."></textarea>
+                        </div>
+
+                        <div class="campo-grupo largura-total">
+                            <button type="submit" class="btn-agendar">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                Confirmar Agendamento
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="aviso-sucesso" class="aviso-sucesso">
+                        Agendamento confirmado com sucesso! Veja os detalhes abaixo.
+                    </div>
+                </div>
+
+                <!-- Lista de Agendamentos do Usuário -->
+                <div class="painel-cabecalho">
+                    <div>
+                        <h2 style="margin: 0 0 6px 0; font-size: 1.35rem;">Meus Agendamentos</h2>
+                        <p id="contagem-agendamentos">Você ainda não possui horários marcados.</p>
+                    </div>
+                </div>
+
+                <div class="disciplinas-grid" id="lista-agendamentos"></div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script>
+        let usuarioAtual = null;
+
+        async function carregarUsuario() {
+            const { data: { user } } = await supabaseClient.auth.getUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            usuarioAtual = user;
+
+            const { data: perfil } = await supabaseClient
+                .from('perfis')
+                .select('*')
+                .eq('id', user.id)
+                .single();
+
+            const nome = (perfil && perfil.nome) ? perfil.nome : user.email.split('@')[0];
+            const inicial = nome.charAt(0).toUpperCase();
+
+            document.getElementById('nome-sidebar').textContent = nome;
+            document.getElementById('email-sidebar').textContent = user.email;
+            document.getElementById('avatar-sidebar').textContent = inicial;
+            document.getElementById('avatar-topo').textContent = inicial;
+
+            renderizarAgendamentos();
+        }
+
+        // Impede escolher datas passadas
+        const inputData = document.getElementById('data-agendamento');
+        inputData.min = new Date().toISOString().split('T')[0];
+
+        function obterChaveStorage() {
+            return 'agendamentos_' + (usuarioAtual ? usuarioAtual.id : 'guest');
+        }
+
+        function renderizarAgendamentos() {
+            const lista = document.getElementById('lista-agendamentos');
+            const contagem = document.getElementById('contagem-agendamentos');
+            const salvos = JSON.parse(localStorage.getItem(obterChaveStorage()) || '[]');
+
+            lista.innerHTML = '';
+
+            if (salvos.length === 0) {
+                contagem.textContent = 'Você ainda não possui horários marcados.';
+                return;
+            }
+
+            contagem.textContent = 'Total de ' + salvos.length + ' agendamento(s) marcado(s):';
+
+            salvos.forEach(function (item, index) {
+                const dataFormatada = item.data.split('-').reverse().join('/');
+                const card = document.createElement('div');
+                card.className = 'disciplina-card';
+                card.innerHTML = `
+                    <div class="disciplina-card-topo">
+                        <span class="disciplina-codigo">${dataFormatada} às ${item.horario}</span>
+                        <span class="material-symbols-outlined">event</span>
+                    </div>
+                    <h2>${item.servico}</h2>
+                    <p><strong>Profissional:</strong> ${item.profissional}</p>
+                    ${item.observacoes ? `<p style="font-size: 0.85rem;"><strong>Obs.:</strong> ${item.observacoes}</p>` : ''}
+                    <div class="disciplina-rodape">
+                        <span class="disciplina-status">Confirmado</span>
+                        <button type="button" class="btn-cancelar" onclick="cancelarAgendamento(${index})">Cancelar</button>
+                    </div>
+                `;
+                lista.appendChild(card);
+            });
+        }
+
+        document.getElementById('form-agendamento').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const novoAgendamento = {
+                servico: document.getElementById('tipo-servico').value,
+                profissional: document.getElementById('profissional').value,
+                data: document.getElementById('data-agendamento').value,
+                horario: document.getElementById('horario-agendamento').value,
+                observacoes: document.getElementById('observacoes').value.trim()
+            };
+
+            const salvos = JSON.parse(localStorage.getItem(obterChaveStorage()) || '[]');
+            salvos.push(novoAgendamento);
+            localStorage.setItem(obterChaveStorage(), JSON.stringify(salvos));
+
+            this.reset();
+            renderizarAgendamentos();
+
+            const aviso = document.getElementById('aviso-sucesso');
+            aviso.style.display = 'block';
+            setTimeout(() => { aviso.style.display = 'none'; }, 4000);
+        });
+
+        window.cancelarAgendamento = function (index) {
+            const salvos = JSON.parse(localStorage.getItem(obterChaveStorage()) || '[]');
+            salvos.splice(index, 1);
+            localStorage.setItem(obterChaveStorage(), JSON.stringify(salvos));
+            renderizarAgendamentos();
+        };
+
+        document.getElementById('btn-sair').addEventListener('click', async function () {
+            await supabaseClient.auth.signOut();
+            window.location.href = 'login.html';
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('btn-menu-lateral').addEventListener('click', () => sidebar.classList.add('aberta'));
+        document.getElementById('btn-fechar-menu').addEventListener('click', () => sidebar.classList.remove('aberta'));
+
+        carregarUsuario();
+    </script>
+
+</body>
+</html>
